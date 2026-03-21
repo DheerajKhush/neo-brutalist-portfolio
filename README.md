@@ -6,48 +6,21 @@ A loud, extremely unapologetic mobile portfolio generator. This app takes boring
 
 ---
 
-## 👁️ Side-by-Side Comparison
+## 👁️ Visuals
 
-<table align="center">
-  <tr>
-    <th align="center">Stitch Layouts (Web / Tailwind)</th>
-    <th align="center">AntiGravity Build (Native Mobile)</th>
-  </tr>
-  <tr>
-    <td align="center">
-      <b>Input Screen</b><br/>
-      <img src="./mockups/input/screen.png" width="300"/>
-    </td>
-    <td align="center" rowspan="5" valign="top">
-      <br/>
-      <video src="./real-app.webm" width="350" autoplay loop muted playsinline></video>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <b>Processing Screen</b><br/>
-      <img src="./mockups/processing/screen.png" width="300"/>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <b>Portfolio Screen</b><br/>
-      <img src="./mockups/portfolio/screen.png" width="300"/>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <b>Editor Screen</b><br/>
-      <img src="./mockups/editor/screen.png" width="300"/>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <b>Share Screen</b><br/>
-      <img src="./mockups/share/screen.png" width="300"/>
-    </td>
-  </tr>
-</table>
+### 1. Designed in Stitch (Web / Tailwind)
+<p align="center">
+  <img src="./mockups/input/screen.png" alt="Input" width="160"/>
+  <img src="./mockups/processing/screen.png" alt="Processing" width="160"/>
+  <img src="./mockups/portfolio/screen.png" alt="Portfolio" width="160"/>
+  <img src="./mockups/editor/screen.png" alt="Editor" width="160"/>
+  <img src="./mockups/share/screen.png" alt="Share" width="160"/>
+</p>
+
+### 2. Built natively with AntiGravity (React Native)
+<p align="center">
+  <video src="./real-app.webm" width="400" autoplay loop muted playsinline></video>
+</p>
 
 ---
 

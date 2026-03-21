@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-width=1.0" name="viewport"/>
+<title>Neo-Brutalist Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#FFEC00",
+          "background-light": "#F4F4F0",
+          "background-dark": "#222110",
+          "accent": "#FF00E6",
+        },
+        fontFamily: {
+          "display": ["Space Grotesk", "sans-serif"],
+          "mono": ["IBM Plex Mono", "monospace"]
+        },
+        borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "0px"},
+        boxShadow: {
+          'brutal': '8px 8px 0px #000000',
+          'brutal-sm': '4px 4px 0px #000000',
+        }
+      },
+    },
+  }
+</script>
+<style>
+  body {
+    background-color: theme('colors.background-light');
+    color: #000000;
+  }
+  .dark body {
+    background-color: theme('colors.background-dark');
+    color: #ffffff;
+  }
+  
+  .border-thick {
+    border: 4px solid #000000;
+  }
+  .dark .border-thick {
+    border-color: #ffffff;
+  }
+
+  /* Brutalist Button/Card Click Effect */
+  .brutal-interactive {
+    transition: all 0.1s ease-in-out;
+  }
+  .brutal-interactive:active {
+    transform: translate(8px, 8px);
+    box-shadow: 0px 0px 0px #000000 !important;
+  }
+
+  /* Fixed Header Scroll Invert (Simulated via class toggle in reality, but basic setup here) */
+  .header-scrolled {
+    background-color: #000000;
+    color: #ffffff;
+    border-bottom: 4px solid #ffffff;
+  }
+  
+  /* Hero Text Overlap */
+  .hero-overlap {
+    line-height: 0.8;
+    letter-spacing: -4px;
+  }
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display antialiased min-h-screen selection:bg-accent selection:text-white">
+<!-- Fixed Header -->
+<header class="fixed top-0 left-0 w-full z-50 bg-background-light dark:bg-background-dark border-b-4 border-black dark:border-white p-4 flex justify-between items-center transition-colors duration-200">
+<h1 class="text-2xl font-bold tracking-tighter uppercase">JANE DOE</h1>
+<button class="brutal-interactive bg-primary border-thick px-4 py-2 font-bold uppercase shadow-brutal-sm text-black flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+      Share
+    </button>
+</header>
+<!-- Main Content -->
+<main class="pt-24 pb-32 px-4 md:px-8 max-w-5xl mx-auto space-y-16">
+<!-- Hero Section -->
+<section class="mt-12 mb-24">
+<h2 class="text-[80px] md:text-[120px] font-bold hero-overlap uppercase break-words text-black dark:text-white">
+        CREATIVE<br/>
+<span class="text-accent">DESTROYER</span><br/>
+        OF UIs
+      </h2>
+</section>
+<!-- Projects Grid -->
+<section>
+<h3 class="font-mono font-bold text-xl uppercase mb-6 flex items-center gap-2 border-b-4 border-black dark:border-white pb-2">
+<span class="material-symbols-outlined" data-icon="apps">apps</span>
+        Shipped Work
+      </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- App Card 1 -->
+<article class="brutal-interactive bg-white dark:bg-black border-thick shadow-brutal h-[180px] p-4 flex flex-col justify-between cursor-pointer group">
+<div class="flex gap-4">
+<div class="w-[80px] h-[80px] border-thick flex-shrink-0 bg-primary flex items-center justify-center" data-alt="Abstract vibrant gradient app icon" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAHsDCPc_Fo4cI6xveME3Brw4ds7MoTblM6-gA7dxBXXqEsb_4i0hNP2ubH7sBhqIhYXeV3IURks-em1c6B_4dL6Tv931jflCXTasC_mcY_FY3o5_vvPZpfJtR1JnBlQsx2yEl7-V9Q5zUKB0zES4XPopgIcPiTuEmkMpB1HBx3Pq9YW441ITQTAqAgjwqwlrvOu8SNt-D2gw0-p9nQosRm_F-OZAHZ5-HxeHKcgqnJlcaByifqoFQXK2yOSqkrnQLyqtTl4UnSm0Q'); background-size: cover;"></div>
+<div>
+<h4 class="font-bold text-2xl uppercase leading-none mb-2 group-hover:text-accent transition-colors">Rogue UI</h4>
+<p class="font-mono text-sm text-gray-600 dark:text-gray-400">Design System</p>
+</div>
+</div>
+<div class="flex justify-between items-end border-t-2 border-dashed border-black dark:border-white pt-2 mt-auto">
+<span class="font-mono font-bold text-sm">4.9 ★</span>
+<span class="font-mono font-bold text-sm bg-black text-white dark:bg-white dark:text-black px-2 py-1 uppercase">12K DLs</span>
+</div>
+</article>
+<!-- App Card 2 -->
+<article class="brutal-interactive bg-white dark:bg-black border-thick shadow-brutal h-[180px] p-4 flex flex-col justify-between cursor-pointer group">
+<div class="flex gap-4">
+<div class="w-[80px] h-[80px] border-thick flex-shrink-0 bg-accent flex items-center justify-center" data-alt="Dark moody texture app icon" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD4ou1dnM00x05ebeK8Ettbo2B653xRuLEA0x4_us1wPjPn6nu0NdB3Eje8ENpBJ4zU3or7lDPKI1AGyhbxEezONrxg-apB2uQCURFe8RXt2PregljZsye9EnRFPNo_kdnZWvGH3RJKAXVHJJC7ZepN09fHrTkSYj0LXMKtzWGo993F_cigcJP3G0ZH8Befy9h9_iAKdMjOgO_lZmHXTtzisW9AEAQJDYygZNiLoQRspQ5OQe3GsBQWUcVBDLw2xzwiDwWzchgH8zk'); background-size: cover;"></div>
+<div>
+<h4 class="font-bold text-2xl uppercase leading-none mb-2 group-hover:text-primary transition-colors">Void</h4>
+<p class="font-mono text-sm text-gray-600 dark:text-gray-400">Focus App</p>
+</div>
+</div>
+<div class="flex justify-between items-end border-t-2 border-dashed border-black dark:border-white pt-2 mt-auto">
+<span class="font-mono font-bold text-sm">4.2 ★</span>
+<span class="font-mono font-bold text-sm bg-black text-white dark:bg-white dark:text-black px-2 py-1 uppercase">5K DLs</span>
+</div>
+</article>
+<!-- App Card 3 -->
+<article class="brutal-interactive bg-white dark:bg-black border-thick shadow-brutal h-[180px] p-4 flex flex-col justify-between cursor-pointer group">
+<div class="flex gap-4">
+<div class="w-[80px] h-[80px] border-thick flex-shrink-0 bg-[#00E6FF] flex items-center justify-center" data-alt="Liquid metal texture app icon" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDnhok1PtUHlNs-jpe2Yk-fEkWGurOKyXrDkJNE9gov_DpH_hiYW-IFE_yPMdw8c_PkTyBZDo-Ze5kc5aYuvICZuNQkO3EDxNSEBMDy7UPjb_20qyLnyeixHGFzWjqUTT5xT5gBYD-6ao206LKmr4ZEjQONK7MvUa_zvsXjdbRi8ChJrmXwnwCFfmsDJN4gQ5g2fTrHPoGsQm14EXyJ4BtmP2QtwN6a3JIFpdK-3VLZTd9CZrxCPS9Ngv3b9DZo_OJ3GbqJVjf1yT0'); background-size: cover;"></div>
+<div>
+<h4 class="font-bold text-2xl uppercase leading-none mb-2 group-hover:text-accent transition-colors">Flux</h4>
+<p class="font-mono text-sm text-gray-600 dark:text-gray-400">Crypto Wallet</p>
+</div>
+</div>
+<div class="flex justify-between items-end border-t-2 border-dashed border-black dark:border-white pt-2 mt-auto">
+<span class="font-mono font-bold text-sm">3.8 ★</span>
+<span class="font-mono font-bold text-sm bg-black text-white dark:bg-white dark:text-black px-2 py-1 uppercase">1M+ DLs</span>
+</div>
+</article>
+</div>
+</section>
+<!-- Experience Section -->
+<section>
+<h3 class="font-mono font-bold text-xl uppercase mb-6 flex items-center gap-2 border-b-4 border-black dark:border-white pb-2">
+<span class="material-symbols-outlined" data-icon="work">work</span>
+        Raw Experience
+      </h3>
+<div class="border-t-4 border-black dark:border-white">
+<!-- Experience Block 1 -->
+<div class="group border-b-4 border-black dark:border-white p-4 hover:bg-primary hover:text-black transition-colors cursor-pointer">
+<div class="flex flex-col md:flex-row md:justify-between md:items-center">
+<h4 class="text-[24px] font-bold uppercase">Tech Corp Inc.</h4>
+<span class="font-mono text-[12px] bg-black text-white px-2 py-1 uppercase w-fit mt-2 md:mt-0 group-hover:bg-white group-hover:text-black border-2 border-transparent group-hover:border-black">2021 - Present</span>
+</div>
+<p class="font-mono text-[16px] mt-2 font-bold">Lead Product Designer</p>
+<p class="font-mono text-[14px] mt-2 max-w-2xl hidden md:block opacity-80 group-hover:opacity-100">Completely nuked their legacy design system and replaced it with something that actually converts. Increased user engagement by 400% through aggressive visual hierarchy.</p>
+</div>
+<!-- Experience Block 2 -->
+<div class="group border-b-4 border-black dark:border-white p-4 hover:bg-accent hover:text-white transition-colors cursor-pointer">
+<div class="flex flex-col md:flex-row md:justify-between md:items-center">
+<h4 class="text-[24px] font-bold uppercase">Startup XYZ</h4>
+<span class="font-mono text-[12px] bg-black text-white px-2 py-1 uppercase w-fit mt-2 md:mt-0 border-2 border-transparent group-hover:border-white">2019 - 2021</span>
+</div>
+<p class="font-mono text-[16px] mt-2 font-bold">Frontend Engineer</p>
+</div>
+</div>
+</section>
+<!-- Skills Section -->
+<section>
+<h3 class="font-mono font-bold text-xl uppercase mb-6 flex items-center gap-2 border-b-4 border-black dark:border-white pb-2">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+        Weapons
+      </h3>
+<div class="flex flex-wrap gap-4">
+<span class="font-mono bg-white dark:bg-black text-black dark:text-white border-2 border-black dark:border-white px-4 py-2 uppercase shadow-brutal-sm font-bold text-sm">React</span>
+<span class="font-mono bg-white dark:bg-black text-black dark:text-white border-2 border-black dark:border-white px-4 py-2 uppercase shadow-brutal-sm font-bold text-sm">Figma</span>
+<span class="font-mono bg-primary text-black border-2 border-black px-4 py-2 uppercase shadow-brutal-sm font-bold text-sm">Tailwind</span>
+<span class="font-mono bg-white dark:bg-black text-black dark:text-white border-2 border-black dark:border-white px-4 py-2 uppercase shadow-brutal-sm font-bold text-sm">TypeScript</span>
+<span class="font-mono bg-accent text-white border-2 border-black px-4 py-2 uppercase shadow-brutal-sm font-bold text-sm">Brutalism</span>
+<span class="font-mono bg-white dark:bg-black text-black dark:text-white border-2 border-black dark:border-white px-4 py-2 uppercase shadow-brutal-sm font-bold text-sm">Next.js</span>
+</div>
+</section>
+</main>
+</body></html>

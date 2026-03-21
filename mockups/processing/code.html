@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Neo-Brutalist Portfolio - Processing</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#FFEC00",
+                        "background-light": "#F4F4F0",
+                        "background-dark": "#222110",
+                        "accent": "#FF00E6",
+                        "surface": "#FFFFFF",
+                        "brutal-black": "#000000"
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "mono": ["IBM Plex Mono", "monospace"]
+                    },
+                    borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "0px", "sm": "0px"},
+                    boxShadow: {
+                        'brutal': '8px 8px 0px #000000',
+                    },
+                    animation: {
+                        'marquee': 'marquee 10s linear infinite',
+                        'spin-slow': 'spin 3s linear infinite',
+                        'cycle-text': 'cycleText 6s step-end infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        cycleText: {
+                            '0%, 100%': { content: '"READING SHITTY PDF..."' },
+                            '33%': { content: '"STEALING APP ICON..."' },
+                            '66%': { content: '"ADDING BRUTALISM..."' },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .brutal-border {
+            border: 4px solid var(--tw-colors-brutal-black, #000000);
+        }
+        
+        /* Pseudo-element animation hack for Tailwind */
+        .status-text::after {
+            content: "READING SHITTY PDF...";
+            animation: cycleText 6s step-end infinite;
+        }
+
+        /* Optional error state class to toggle via JS later */
+        .is-error {
+            background-color: #FF00E6 !important;
+        }
+        .is-error .status-text::after {
+            content: "PARSING FAILED. UR RESUME SUCKS." !important;
+            animation: none !important;
+        }
+        .is-error .animate-spin-slow,
+        .is-error .animate-marquee {
+            animation-play-state: paused;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col justify-between overflow-x-hidden font-display text-brutal-black selection:bg-accent selection:text-white transition-colors duration-0">
+<!-- Top Marquee -->
+<div class="w-full bg-brutal-black h-[48px] flex items-center overflow-hidden border-b-4 border-brutal-black relative z-10 shrink-0">
+<div class="flex whitespace-nowrap animate-marquee">
+<h2 class="text-primary tracking-[-2px] text-[32px] font-bold leading-none px-4 uppercase shrink-0">
+                EXTRACTING RAW SKILLS • EXTRACTING RAW SKILLS • EXTRACTING RAW SKILLS • EXTRACTING RAW SKILLS • 
+            </h2>
+<h2 class="text-primary tracking-[-2px] text-[32px] font-bold leading-none px-4 uppercase shrink-0">
+                EXTRACTING RAW SKILLS • EXTRACTING RAW SKILLS • EXTRACTING RAW SKILLS • EXTRACTING RAW SKILLS • 
+            </h2>
+</div>
+</div>
+<!-- Center Content -->
+<main class="flex-1 flex flex-col items-center justify-center p-6 relative z-0">
+<!-- Giant Asterisk -->
+<div class="relative flex items-center justify-center mb-12">
+<span class="text-[120px] md:text-[240px] font-bold leading-none text-brutal-black animate-spin-slow select-none origin-center" style="line-height: 0.5;">
+                *
+            </span>
+</div>
+<!-- Status Container -->
+<div class="bg-surface brutal-border shadow-brutal p-4 px-8 max-w-full text-center">
+<p class="font-mono text-base md:text-xl font-bold uppercase tracking-widest status-text"></p>
+</div>
+</main>
+<!-- Bottom Marquee -->
+<div class="w-full bg-brutal-black h-[48px] flex items-center overflow-hidden border-t-4 border-brutal-black relative z-10 shrink-0 mt-auto">
+<div class="flex whitespace-nowrap animate-marquee" style="animation-direction: reverse;">
+<h2 class="text-primary tracking-[-2px] text-[32px] font-bold leading-none px-4 uppercase shrink-0">
+                EXTRACTING RAW SKILLS • EXTRACTING RAW SKILLS • EXTRACTING RAW SKILLS • EXTRACTING RAW SKILLS • 
+            </h2>
+<h2 class="text-primary tracking-[-2px] text-[32px] font-bold leading-none px-4 uppercase shrink-0">
+                EXTRACTING RAW SKILLS • EXTRACTING RAW SKILLS • EXTRACTING RAW SKILLS • EXTRACTING RAW SKILLS • 
+            </h2>
+</div>
+</div>
+</body></html>

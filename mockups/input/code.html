@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Neo-Brutalist Input</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f2e30d",
+                        "background-light": "#f4f4f0",
+                        "background-dark": "#222110",
+                        "accent": "#FF00E6",
+                        "surface": "#ffffff"
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["IBM Plex Mono", "monospace"]
+                    },
+                    boxShadow: {
+                        'brutal': '8px 8px 0px #000000',
+                        'brutal-active': '0px 0px 0px #000000',
+                    },
+                    borderWidth: {
+                        '4': '4px',
+                        '6': '6px',
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0px", 
+                        "lg": "0px", 
+                        "xl": "0px", 
+                        "full": "0px"
+                    },
+                    keyframes: {
+                        shake: {
+                            '0%, 100%': { transform: 'translateX(0)' },
+                            '10%, 30%, 50%, 70%, 90%': { transform: 'translateX(-4px)' },
+                            '20%, 40%, 60%, 80%': { transform: 'translateX(4px)' },
+                        }
+                    },
+                    animation: {
+                        shake: 'shake 0.4s cubic-bezier(.36,.07,.19,.97) both',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Base Brutalist Styles */
+        body {
+            background-color: theme('colors.background-light');
+            color: #000000;
+        }
+
+        .brutal-border {
+            border: 4px solid #000000;
+        }
+
+        .brutal-shadow {
+            box-shadow: 8px 8px 0px #000000;
+            transition: all 0.1s ease-in-out;
+        }
+
+        /* Input specific styles */
+        .brutal-input {
+            height: 64px;
+            padding: 0 16px;
+            font-family: theme('fontFamily.body');
+            font-weight: 500;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .brutal-input:focus {
+            border-width: 6px;
+            background-color: theme('colors.primary');
+            padding: 0 14px; /* Adjust for thicker border */
+        }
+
+        /* Error state class to be toggled via JS normally, applied here for demonstration */
+        .brutal-input.is-error {
+            border-color: theme('colors.accent');
+            animation: shake 0.4s;
+        }
+
+        /* Button specific styles */
+        .brutal-btn {
+            height: 80px;
+            font-family: theme('fontFamily.display');
+            font-size: 20px;
+            text-transform: uppercase;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .brutal-btn:active, .brutal-shadow-active:active {
+            transform: translate(8px, 8px);
+            box-shadow: 0px 0px 0px #000000;
+        }
+
+        /* Dropzone styles */
+        .brutal-dropzone {
+            height: 200px;
+            border: 4px dashed #000000;
+            background-color: theme('colors.surface');
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .brutal-dropzone:hover {
+            background-color: theme('colors.primary');
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="relative flex min-h-screen w-full flex-col font-body overflow-x-hidden selection:bg-primary selection:text-black pb-24">
+<!-- Top AppBar Exception for Focused Views (Hidden as per rules, using minimal back) -->
+<header class="p-6 flex justify-between items-center w-full max-w-2xl mx-auto">
+<!-- Optional minimal header space if needed, keeping it raw -->
+<div class="w-8"></div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col items-center justify-start px-4 w-full max-w-2xl mx-auto gap-8 pt-4">
+<!-- Massive Header -->
+<h1 class="font-display text-[48px] leading-[1.1] tracking-[-2px] uppercase text-center w-full break-words">
+            DUMP YOUR<br/>DATA
+        </h1>
+<!-- Stacked Inputs -->
+<div class="w-full flex flex-col gap-6">
+<!-- Link Input -->
+<div class="flex flex-col w-full">
+<input class="w-full bg-surface brutal-border brutal-shadow brutal-input placeholder:text-gray-500 placeholder:font-body" placeholder="Paste App Store Link..." type="text"/>
+</div>
+<div class="flex items-center justify-center w-full gap-4 opacity-50">
+<div class="h-[4px] bg-black flex-1"></div>
+<span class="font-display font-bold text-xl uppercase tracking-widest">OR</span>
+<div class="h-[4px] bg-black flex-1"></div>
+</div>
+<!-- File Dropzone -->
+<div class="w-full brutal-dropzone brutal-shadow brutal-shadow-active flex flex-col gap-2">
+<span class="material-symbols-outlined text-[48px] block" data-icon="upload_file">upload_file</span>
+<span class="font-display text-xl font-bold uppercase tracking-wide">DROP PDF HERE</span>
+</div>
+</div>
+</main>
+<!-- Fixed Bottom CTA -->
+<div class="fixed bottom-0 left-0 w-full px-4 pb-6 pt-4 bg-background-light/90 backdrop-blur-sm z-50 md:px-0 md:bg-transparent md:backdrop-blur-none">
+<div class="max-w-2xl mx-auto w-full">
+<button class="w-full bg-primary brutal-border brutal-shadow brutal-btn text-black flex items-center justify-center gap-2 hover:bg-yellow-300 transition-colors">
+<span class="material-symbols-outlined" data-icon="construction">construction</span>
+                SMASH TO BUILD
+            </button>
+</div>
+</div>
+</body></html>
