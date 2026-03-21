@@ -19,7 +19,7 @@ A loud, extremely unapologetic mobile portfolio generator. This app takes boring
 
 ### 2. Built natively with AntiGravity (React Native)
 <p align="center">
-  <video src="./real-app.mp4" width="400" height="240" autoplay loop muted playsinline></video>
+  <video src="[./real-app.mp4](https://drive.google.com/uc?export=download&id=16yXktp2X22RZOP6GpS4OmQSwSqZblLth)" width="400" height="240" autoplay loop muted playsinline></video>
 </p>
 
 ---
