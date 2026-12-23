@@ -5,8 +5,7 @@ import { colors } from '../theme/colors';
 import { fonts } from '../theme/fonts';
 import MarqueeLoader from '../components/MarqueeLoader';
 
-// PUT YOUR OPENROUTER API KEY HERE
-const OPENROUTER_API_KEY = "";
+import { GENERATE_URL } from '../config';
 
 export default function ProcessingScreen({ navigation, route }) {
   const rotation = useSharedValue(0);
@@ -34,60 +33,18 @@ export default function ProcessingScreen({ navigation, route }) {
       }
 
       try {
-        const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        // The LLM key never touches the client: the proxy in api/generate.js holds it.
+        const response = await fetch(GENERATE_URL, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${OPENROUTER_API_KEY}`,
-            'HTTP-Referer': 'https://localhost',
-            'X-Title': 'Neo-Brutalist Portfolio'
-          },
-          body: JSON.stringify({
-            model: 'openai/gpt-4o-mini', // or 'google/gemini-2.5-flash', 'meta-llama/llama-3.1-8b-instruct'
-            messages: [
-              {
-                role: 'system',
-                content: `You are a specialized layout API that parses raw text resumes into a highly structured JSON portfolio. 
-                Adapt to whatever is in the resume. Identify the common sections (Experience, Education, Skills, Projects, Awards, etc.) and return them dynamically.
-                Strict Rules:
-                1. DO NOT return empty strings or whitespace. If there is no data for a "headline" or "subheadline", completely OMIT the property from the JSON object.
-                2. Do not hallucinate filler text like "N/A" or "None". If there is no specific detail, omit the field.
-                Respond ONLY with valid JSON exactly matching the following schema mapping:
-                {
-                  "name": "string",
-                  "role": "string",
-                  "bio": "string",
-                  "sections": [
-                    {
-                      "title": "string (e.g. EXPERIENCE, EDUCATION, SKILLS, CERTIFICATIONS)",
-                      "items": [
-                        {
-                          "headline": "string (optional, e.g. company or degree)",
-                          "subheadline": "string (optional, e.g. dates or role)",
-                          "body": "string"
-                        }
-                      ]
-                    }
-                  ]
-                }`
-              },
-              {
-                role: 'user',
-                content: portfolioData
-              }
-            ],
-            response_format: { type: 'json_object' }
-          })
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ portfolioData }),
         });
 
-        const json = await response.json();
-
-        if (json.choices && json.choices.length > 0) {
-          const parsed = JSON.parse(json.choices[0].message.content);
-          navigation.replace('Portfolio', { parsedData: parsed });
-        } else {
-          throw new Error("Invalid AI response");
+        if (!response.ok) {
+          throw new Error(response.status === 429 ? 'Rate limited, retry in a minute' : `Proxy error ${response.status}`);
         }
+        const parsed = await response.json();
+        navigation.replace('Portfolio', { parsedData: parsed });
       } catch (e) {
         Alert.alert("Parsing Failed", "Could not interpret data. Falling back to default." + e,);
         // Create a fake generic one
